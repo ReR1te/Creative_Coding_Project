@@ -10,30 +10,31 @@ void setup() {
   size(1550, 250);  //size is 1550x250
   background(255);  //background is white
   noStroke();  //no outline on my shapes
-  pixelDensity(1);  //told me to do this
+  pixelDensity(1);  //processing told me to do this
 
-  Table table = loadTable("cat_interactions_v2.csv", "header");
+  Table table = loadTable("cat_interactions.csv", "header");
 
   for (TableRow row : table.rows()) {
     String who = row.getString("who");
     String action = row.getString("action");
     int duration = row.getInt("duration");
     println(who, action, duration);
+    //this section of code pulls data from the csv file
 
     boolean cat = who.equals("smokey");
 
     if (action.equals("nice")) {
-      addRectangle(duration * 25, cat);
+      addRectangle(duration * 25, cat);    //increased the size of the bars to make them more clearer
     } else if (action.equals("attack")) {
-      addTriangle(duration * 25, cat);
+      addTriangle(duration * 25, cat);    //increased the size of the bars to make them more clearer
     } else if (action.equals("stare")) {
-      addEllipse(duration * 25, cat);
+      addEllipse(duration * 25, cat);    //increased the size of the bars to make them more clearer
     }
   }
 }
 
 void draw() {
-  background(255);
+  background(255);    //white background
   strokeWeight(5);
 
   for (int i = 0; i < rects.size(); i++) {
@@ -51,17 +52,17 @@ void draw() {
 
 void addRectangle(int h, boolean cat) {
   rects.add(new rectangleShape(h, position_line_x, position_line_y, cat));
-  position_line_x = position_line_x + shapeWidth + 2;
+  position_line_x = position_line_x + shapeWidth + 2;    //updates the new position on the line
 }
 
 void addTriangle(int h, boolean cat) {
   tris.add(new triangleShape(h, position_line_x, position_line_y, cat));
-  position_line_x = position_line_x + shapeWidth + 2;
+  position_line_x = position_line_x + shapeWidth + 2;    //updates the new position on the line
 }
 
 void addEllipse(int h, boolean cat) {
   ells.add(new ellipseShape(h, position_line_x, position_line_y, cat));
-  position_line_x = position_line_x + shapeWidth + 2;
+  position_line_x = position_line_x + shapeWidth + 2;    //updates the new position on the line
 }
 
  //Classes
@@ -77,11 +78,11 @@ void addEllipse(int h, boolean cat) {
       xPos = x;
       yPos = y;
       catStarted = cat;
-      offset = random(1000);
+      offset = random(1000);    //wobble starting point
     }
 
     void display() {
-      if (catStarted) {
+      if (catStarted) {    
         fill(150);
       } else {
         fill(255, 1, 1);
@@ -103,7 +104,7 @@ void addEllipse(int h, boolean cat) {
       xPos = x;
       yPos = y;
       catStarted = cat;
-      offset = random(1000);
+      offset = random(1000);    //wobble starting point
     }
 
     void display() {
@@ -129,7 +130,7 @@ void addEllipse(int h, boolean cat) {
       xPos = x;
       yPos = y;
       catStarted = cat;
-      offset = random(1000);
+      offset = random(1000);    //wobble starting point
     }
 
     void display() {
